@@ -3,5 +3,6 @@ packages:
     - apps/*
 allowBuilds:
     '@prisma/engines': false
+    '@scarf/scarf': false
     esbuild: false
     prisma: false
