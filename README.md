@@ -108,6 +108,7 @@ In order to work on this repository on your local machine, follow these steps:
     ```
 
     Endpoints:
-    - API http://localhost:3000
-    - Front http://localhost:5173
-    - Mailpit http://localhost:8025
+    - API: http://localhost:3000
+    - Front: http://localhost:5173
+    - Mailpit: http://localhost:8025
+    - API docs: http://localhost:3000/api/docs (not in production)

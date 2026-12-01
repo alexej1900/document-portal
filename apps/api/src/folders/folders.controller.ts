@@ -55,7 +55,7 @@ export class FoldersController {
     })
     @HttpCode(HttpStatus.NO_CONTENT)
     @ApiNotFoundResponse({ type: ErrorResponseDto })
-    @ApiNoContentResponse({ type: ErrorResponseDto })
+    @ApiNoContentResponse({ description: 'Folder deleted successfully' })
     @ApiBadRequestResponse({ type: ErrorResponseDto })
     deleteFolder(@Param('id', new ParseUUIDPipe({ version: '7' })) id: string): Promise<void> {
         return this.foldersService.remove(id);

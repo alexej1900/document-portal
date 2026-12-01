@@ -1,4 +1,4 @@
-# 1.Prisma ORM
+# 3.Prisma ORM
 
 - **Status:** Accepted
 - **Date:** 2026-11-16
