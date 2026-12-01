@@ -37,7 +37,9 @@ describe('Swagger (e2e)', () => {
         expect(Object.keys(body.paths)).toEqual(
             expect.arrayContaining(['/api/folders', '/api/folders/{id}', '/api/health', '/api/health/ready'])
         );
-        expect(Object.keys(body.paths['/api/folders/{id}'])).toEqual(expect.arrayContaining(['get', 'put', 'delete']));
+        expect(Object.keys(body.paths['/api/folders/{id}'])).toEqual(
+            expect.arrayContaining(['get', 'patch', 'delete'])
+        );
     });
 
     it('serves the Swagger UI', async () => {
