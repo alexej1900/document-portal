@@ -18,6 +18,7 @@
         "typecheck": "tsc --noEmit -p tsconfig.json",
         "start": "nest start",
         "start:debug": "nest start --debug --watch",
+        "openapi": "nest build && node dist/openapi.js",
         "test": "vitest run",
         "test:watch": "vitest",
         "test:cov": "vitest run --coverage",
