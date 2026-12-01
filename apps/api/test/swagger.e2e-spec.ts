@@ -5,6 +5,7 @@ import request from 'supertest';
 import { AppModule } from '../src/app.module.js';
 import { configureApp } from '../src/app.setup.js';
 import { setupSwagger } from '../src/swagger.js';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 describe('Swagger (e2e)', () => {
     let app: INestApplication<App>;
