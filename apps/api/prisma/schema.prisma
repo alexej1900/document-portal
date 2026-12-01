@@ -33,6 +33,7 @@ model User {
 
   folderAccess  FolderAccess[]
   uploadedFiles File[]
+  invitations   Invitation[]
 
   @@map("users")
 }
@@ -86,4 +87,18 @@ model FolderAccess {
   @@id([userId, folderId])
   @@index([folderId])
   @@map("folder_access")
+}
+
+model Invitation {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("invitations")
 }
