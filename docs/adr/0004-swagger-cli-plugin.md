@@ -10,12 +10,13 @@ The API needs a machine-readable contract (OpenAPI) for two reasons:
 
 1. Developers need interactive docs to explore and try the endpoints.
 2. The React frontend will generate its API types from the OpenAPI document, so the document must match what the API really returns.
-   Options considered:
 
-3. **No documentation** — the frontend writes types by hand and they drift from the API.
-4. **Hand-written `openapi.yaml`** — a separate file that has to be kept in sync with the code manually.
-5. **`@nestjs/swagger` with `@ApiProperty()` on every DTO field** — the document is generated from code, but every field is annotated twice (TypeScript type + decorator).
-6. **`@nestjs/swagger` with the Nest CLI plugin** — the document is generated from code; the plugin reads TypeScript types, `class-validator` decorators and JSDoc comments at build time.
+Options considered:
+
+1. **No documentation** — the frontend writes types by hand and they drift from the API.
+2. **Hand-written `openapi.yaml`** — a separate file that has to be kept in sync with the code manually.
+3. **`@nestjs/swagger` with `@ApiProperty()` on every DTO field** — the document is generated from code, but every field is annotated twice (TypeScript type + decorator).
+4. **`@nestjs/swagger` with the Nest CLI plugin** — the document is generated from code; the plugin reads TypeScript types, `class-validator` decorators and JSDoc comments at build time.
 
 ## Decision
 
@@ -38,14 +39,15 @@ We use `@nestjs/swagger` with the CLI plugin (`nest-cli.json`):
 - DTOs stay short: no duplicated type information in decorators.
 - Validation rules (`maxLength`, `enum`, required fields) are visible to API consumers.
 - The frontend can generate types from `openapi.json` and get compile-time errors when the API changes.
-- Production does not expose the internal API structure.
-  **Negative**
+
+**Negative**
 
 - The plugin works only in `nest build` / `nest start`. In Vitest, DTO schemas are empty (`properties: {}`), so e2e tests can only check that the document is served and lists the paths — schemas are checked manually in `/api/docs` and later by the generated frontend types.
 - "Magic": metadata is added at build time and is not visible in the source code, which can be confusing when debugging.
 - Response decorators (`@ApiOkResponse`, `@ApiNotFoundResponse`, …) are still written by hand; a missing or wrong one makes the contract incorrect without any compiler error.
 - Extra dependency (`swagger-ui-dist`, which pulls in `@scarf/scarf` telemetry; its build script is disabled in `allowBuilds`).
-  **Revisit when**
+
+**Revisit when**
 
 - The frontend type generation shows gaps in the document.
 - Vitest gets a way to run the Nest CLI plugin (e.g. via an SWC/TS transformer), so schemas can be tested automatically.
