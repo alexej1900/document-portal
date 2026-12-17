@@ -9,7 +9,7 @@ export class AcceptInvitationDto {
 
     /** The maximum stops very long inputs from tying up the hasher. */
     @IsString()
-    @MinLength(8)
+    @MinLength(12)
     @MaxLength(128)
     password!: string;
 }
