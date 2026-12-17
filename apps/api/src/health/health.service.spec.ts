@@ -3,7 +3,7 @@ import { Test } from '@nestjs/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { HealthService } from './health.service.js';
-import { CLOCK } from './health.tokens.js';
+import { CLOCK } from '../common/clock/clock.js';
 
 describe('HealthService', () => {
     const fixed = new Date('2026-11-10T12:00:00Z');
