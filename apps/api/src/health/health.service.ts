@@ -1,7 +1,7 @@
 import { Inject, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
 import type { Health, Readiness } from './health.types.js';
-import { CLOCK } from './health.tokens.js';
-import type { Clock } from './health.tokens.js';
+import { CLOCK } from '../common/clock/clock.js';
+import type { Clock } from '../common/clock/clock.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()

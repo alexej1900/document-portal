@@ -4,6 +4,7 @@ import { envSchema } from './env.schema.js';
 // Minimal valid set
 const validEnv = {
     DATABASE_URL: 'postgresql://user:pass@localhost:5432/db',
+    MAIL_FROM: 'noreply@document-portal.local',
 };
 
 describe('envSchema', () => {
@@ -15,6 +16,10 @@ describe('envSchema', () => {
             NODE_ENV: 'development',
             PORT: 3000,
             DATABASE_URL: 'postgresql://user:pass@localhost:5432/db',
+            SMTP_HOST: 'localhost',
+            SMTP_PORT: 1025,
+            MAIL_FROM: 'noreply@document-portal.local',
+            APP_URL: 'http://localhost:5173',
         });
     });
 
@@ -30,6 +35,8 @@ describe('envSchema', () => {
         ['PORT is negative', { PORT: '-1' }, 'PORT'],
         ['NODE_ENV is unknown', { NODE_ENV: 'staging' }, 'NODE_ENV'],
         ['DATABASE_URL is not PostgreSQL', { DATABASE_URL: 'mysql://user:pass@localhost:3306/db' }, 'DATABASE_URL'],
+        ['MAIL_FROM is not an email', { MAIL_FROM: 'noreply@localhost' }, 'MAIL_FROM'],
+        ['SMTP_PORT is not a number', { SMTP_PORT: 'abc' }, 'SMTP_PORT'],
     ])('rejects env when %s', (_case, override, field) => {
         const result = envSchema.safeParse({ ...validEnv, ...override });
 

@@ -33,13 +33,24 @@ describe('Swagger (e2e)', () => {
         });
     });
 
-    it('documents every folders endpoint', async () => {
+    it('checks folders endpoint methods', async () => {
         const { body } = await request(app.getHttpServer()).get('/api/docs-json').expect(200);
-        expect(Object.keys(body.paths)).toEqual(
-            expect.arrayContaining(['/api/folders', '/api/folders/{id}', '/api/health', '/api/health/ready'])
-        );
         expect(Object.keys(body.paths['/api/folders/{id}'])).toEqual(
             expect.arrayContaining(['get', 'patch', 'delete'])
+        );
+    });
+
+    it('documents every endpoint', async () => {
+        const { body } = await request(app.getHttpServer()).get('/api/docs-json').expect(200);
+        expect(Object.keys(body.paths)).toEqual(
+            expect.arrayContaining([
+                '/api/folders',
+                '/api/folders/{id}',
+                '/api/health',
+                '/api/health/ready',
+                '/api/invitations',
+                '/api/invitations/accept',
+            ])
         );
     });
 

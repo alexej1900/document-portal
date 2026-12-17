@@ -4,6 +4,7 @@ import { HealthModule } from './health/health.module.js';
 import { envSchema } from './config/env.schema.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { FoldersModule } from './folders/folders.module.js';
+import { InvitationsModule } from './invitations/invitations.module.js';
 
 @Module({
     imports: [
@@ -11,6 +12,7 @@ import { FoldersModule } from './folders/folders.module.js';
         HealthModule,
         PrismaModule,
         FoldersModule,
+        InvitationsModule,
     ],
 })
 export class AppModule {}
