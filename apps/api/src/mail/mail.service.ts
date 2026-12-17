@@ -2,8 +2,7 @@ import { Injectable, type OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createTransport, type Transporter } from 'nodemailer';
 import type { Env } from '../config/env.schema.js';
-import type { Mailer } from './mail.tokens.js';
-import type { MailMessage } from './mail.interface.js';
+import type { Mailer, MailMessage } from './mail.interface.js';
 
 @Injectable()
 export class MailService implements Mailer, OnModuleDestroy {
