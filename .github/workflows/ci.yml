@@ -19,6 +19,10 @@ jobs:
         timeout-minutes: 15
         env:
             DATABASE_URL: postgresql://test:test@localhost:5432/test
+            SMTP_HOST: localhost
+            SMTP_PORT: 1025
+            MAIL_FROM: noreply@document-portal.local
+            APP_URL: http://localhost:5173
         steps:
             - uses: actions/checkout@v7
               with:
